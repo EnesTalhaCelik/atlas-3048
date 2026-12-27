@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atlas 3048: mini roket oyunu</title>
+<meta name="description" content="Atlas roketini tam 3.048 metreye çıkar, sonra iki paraşütle geri indir. Tek tuşla oynanır.">
+<meta property="og:title" content="Atlas 3048">
+<meta property="og:description" content="Fly to exactly 3,048 m, then bring the rocket home on two parachutes.">
+<meta property="og:image" content="https://enestalhacelik.github.io/atlas-3048/preview.png">
+<meta name="theme-color" content="#f4f6fd">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230000b8' d='M16 0q2 14 16 16-14 2-16 16-2-14-16-16 14-2 16-16z'/%3E%3C/svg%3E">
+<style>
+@font-face { font-family: "Chakra Petch"; font-weight: 500; font-display: swap; src: url(fonts/chakra-petch-latin-500-normal.woff2) format("woff2"); unicode-range: U+0, U+D, U+20-7E, U+A0-B4, U+B6-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1FA-1FB, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+@font-face { font-family: "Chakra Petch"; font-weight: 500; font-display: swap; src: url(fonts/chakra-petch-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0, U+D, U+20, U+A0, U+100-130, U+132-151, U+154-17E, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1CD-1DC, U+1E6-1E7, U+1FA-1FF, U+218-21B, U+237, U+251, U+259, U+2BC, U+2BE-2BF, U+2C7-2CC, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1E0C-1E0F, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E36-1E3B, U+1E42-1E49, U+1E5A-1E63, U+1E6C-1E6F, U+1E80-1E85, U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A4, U+20A6-20A7, U+20AB, U+20B1-20B2, U+20B5, U+20B9-20BA, U+20BD, U+2113; }
+@font-face { font-family: "Chakra Petch"; font-weight: 700; font-display: swap; src: url(fonts/chakra-petch-latin-700-normal.woff2) format("woff2"); unicode-range: U+0, U+D, U+20-7E, U+A0-B4, U+B6-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1FA-1FB, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+@font-face { font-family: "Chakra Petch"; font-weight: 700; font-display: swap; src: url(fonts/chakra-petch-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0, U+D, U+20, U+A0, U+100-130, U+132-151, U+154-17E, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1CD-1DC, U+1E6-1E7, U+1FA-1FF, U+218-21B, U+237, U+251, U+259, U+2BC, U+2BE-2BF, U+2C7-2CC, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1E0C-1E0F, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E36-1E3B, U+1E42-1E49, U+1E5A-1E63, U+1E6C-1E6F, U+1E80-1E85, U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A4, U+20A6-20A7, U+20AB, U+20B1-20B2, U+20B5, U+20B9-20BA, U+20BD, U+2113; }
+:root { --navy: #191970; --blue: #0000b8; --paper: #f4f6fd; --rule: #c5cbe8; --soft: #4a4f8c; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  overflow: hidden; background: var(--paper); color: var(--navy);
+  font: 500 16px/1.45 "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  -webkit-user-select: none; user-select: none; touch-action: none;
+}
+[hidden] { display: none !important; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+button { font: inherit; color: inherit; cursor: pointer; touch-action: none; }
+:focus-visible { outline: 3px solid #ffb000; outline-offset: 2px; }
+
+.hud {
+  position: fixed; z-index: 2; left: 0; right: 0; top: 0;
+  display: flex; align-items: stretch;
+  background: var(--paper); border-bottom: 2px solid var(--navy);
+  padding-top: env(safe-area-inset-top);
+}
+.hud dl { display: flex; margin: 0; flex: 1; min-width: 0; }
+.hud dl div { padding: 8px 16px 7px; border-right: 1px solid var(--rule); min-width: 9.2em; }
+.hud dt { font-size: 13px; line-height: 1.2; color: var(--soft); white-space: nowrap; }
+.hud dd { margin: 0; font-weight: 700; font-size: 23px; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lang { border: 0; border-left: 1px solid var(--rule); background: none; padding: 0 16px; min-width: 48px; font-weight: 700; }
+.lang:hover { background: #e4e8f8; }
+
+.card {
+  position: fixed; z-index: 2; left: max(20px, 7vw); top: 50%; transform: translateY(-50%);
+  width: min(400px, 100vw - 40px); background: var(--paper);
+  border: 2px solid var(--navy); padding: 24px 26px;
+  -webkit-user-select: text; user-select: text;
+}
+.card h1, .card h2 { margin: 0 0 8px; font-weight: 700; line-height: 1.05; text-wrap: balance; }
+.card h1 { font-size: 44px; }
+.card h2 { font-size: 27px; }
+.card p { margin: 0 0 12px; }
+.card ol { margin: 0 0 14px; padding-left: 1.25em; }
+.card li { margin-bottom: 5px; }
+.card li::marker { font-weight: 700; }
+.card .fine { margin: 0; font-size: 14px; color: var(--soft); }
+.card a { color: var(--blue); }
+.total { font-size: 58px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.total small { font-size: 20px; font-weight: 500; color: var(--soft); }
+table { width: 100%; border-collapse: collapse; margin: 14px 0; font-variant-numeric: tabular-nums; }
+td { padding: 7px 0; border-top: 1px solid var(--rule); vertical-align: top; }
+td:last-child { text-align: right; font-weight: 700; white-space: nowrap; padding-left: 12px; }
+td span { display: block; font-size: 14px; color: var(--soft); }
+
+.action {
+  position: fixed; z-index: 3; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+  transform: translateX(-50%); width: min(400px, 100vw - 40px); min-height: 62px;
+  border: 2px solid var(--navy); background: var(--blue); color: #fff;
+  font-size: 20px; font-weight: 700; padding: 8px 14px; line-height: 1.2;
+}
+.action:hover { background: #1414cf; }
+.action.held, .action:active { background: var(--navy); }
+.action[aria-disabled="true"] { background: var(--paper); color: var(--soft); cursor: default; }
+.action small { display: block; font-size: 14px; font-weight: 500; }
+
+@media (max-width: 640px) {
+  .hud dl div { flex: 1 1 0; min-width: 0; padding: 7px 8px 6px 10px; }
+  .hud dt { font-size: 12px; }
+  .hud dd { font-size: 18px; }
+  .lang { padding: 0 10px; }
+  .card { left: 20px; top: 76px; transform: none; padding: 16px 18px; max-height: calc(100% - 180px); overflow: auto; touch-action: pan-y; }
+  .card h1 { font-size: 34px; }
+  .card h2 { font-size: 23px; }
+  .total { font-size: 46px; }
+  table { margin: 10px 0; }
+}
+@media (min-width: 761px) {
+  .card { top: calc(50% - 20px); }
+  .action { left: max(20px, 7vw); transform: none; }
+}
+@media (min-width: 761px) and (max-height: 640px) {
+  .card { top: 68px; transform: none; padding: 14px 20px; max-height: calc(100% - 168px); overflow: auto; touch-action: pan-y; }
+  .card h1 { font-size: 32px; }
+  .card p, .card ol { margin-bottom: 8px; }
+  .total { font-size: 42px; }
+  table { margin: 8px 0; }
+  td { padding: 4px 0; }
+}
+@media (max-height: 480px) and (min-width: 520px) {
+  .card { left: 20px; top: 66px; transform: none; width: min(400px, 52vw); max-height: calc(100% - 76px); overflow: auto; padding: 12px 18px; touch-action: pan-y; }
+  .action { left: auto; right: 90px; transform: none; width: min(240px, 28vw); }
+}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header class="hud">
+  <dl>
+    <div><dt data-t="alt"></dt><dd id="alt">0 m</dd></div>
+    <div><dt data-t="speed"></dt><dd id="speed">0 m/s</dd></div>
+    <div><dt id="thirdLabel"></dt><dd id="third">–</dd></div>
+  </dl>
+  <button class="lang" id="lang" type="button"></button>
+</header>
+
+<main>
+  <section class="card" id="intro">
+    <h1>Atlas 3048</h1>
+    <p data-t="brief"></p>
+    <ol><li data-t="step1"></li><li data-t="step2"></li><li data-t="step3"></li></ol>
+    <p class="fine" data-t="about"></p>
+  </section>
+  <section class="card" id="result" hidden>
+    <h2 id="verdict"></h2>
+    <div class="total"><span id="total"></span> <small>/ 1000</small></div>
+    <table><tbody>
+      <tr><td><b data-t="rowApogee"></b><span id="dApogee"></span></td><td id="pApogee"></td></tr>
+      <tr><td><b data-t="rowDrogue"></b><span id="dDrogue"></span></td><td id="pDrogue"></td></tr>
+      <tr><td><b data-t="rowMain"></b><span id="dMain"></span></td><td id="pMain"></td></tr>
+    </tbody></table>
+    <p class="fine" id="best"></p>
+  </section>
+  <button class="action" id="action" type="button"></button>
+</main>
+<div id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+<script type="module" src="game.js"></script>
+</body>
+</html>
